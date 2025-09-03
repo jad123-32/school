@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة المعلمين المتكاملة</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>منصة المعلمين المتكاملة</h1>
+    <nav>
+      <ul>
+        <li><a href="#dashboard">لوحة التحكم</a></li>
+        <li><a href="#lessons">الدروس</a></li>
+        <li><a href="#students">الطلاب</a></li>
+        <li><a href="#exams">الامتحانات</a></li>
+        <li><a href="#ideas">أفكار ممتعة</a></li>
+        <li><a href="#vr">تعليم VR</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="loginSection">
+      <h2>تسجيل الدخول للمعلمين</h2>
+      <input type="text" id="username" placeholder="اسم المستخدم">
+      <input type="password" id="password" placeholder="كلمة المرور">
+      <button onclick="login()">دخول</button>
+      <p id="loginMessage"></p>
+    </section>
+
+    <section id="dashboard" style="display:none;">
+      <h2>مرحبا بك <span id="teacherName"></span> 🎓</h2>
+
+      <section id="students">
+        <h3>قائمة الطلاب</h3>
+        <ul id="studentList">
+          <li onclick="showDetails('أحمد محمد')">أحمد محمد</li>
+          <li onclick="showDetails('ليلى حسن')">ليلى حسن</li>
+        </ul>
+        <div id="studentDetails">اختر طالب لرؤية التفاصيل</div>
+      </section>
+
+      <section id="lessons">
+        <h3>إضافة درس جديد</h3>
+        <form id="lessonForm">
+          <input type="text" id="lessonTitle" placeholder="عنوان الدرس" required>
+          <textarea id="lessonContent" placeholder="محتوى الدرس"></textarea>
+          <button type="submit">إضافة درس</button>
+        </form>
+        <ul id="lessonList"></ul>
+      </section>
+
+      <section id="exams">
+        <h3>إنشاء امتحان</h3>
+        <input type="text" id="question" placeholder="السؤال">
+        <input type="text" id="option1" placeholder="الخيار 1">
+        <input type="text" id="option2" placeholder="الخيار 2">
+        <input type="text" id="option3" placeholder="الخيار 3">
+        <input type="number" id="correct" placeholder="رقم الإجابة الصحيحة (1-3)">
+        <button onclick="addQuestion()">إضافة السؤال</button>
+        <button onclick="finishExam()">إنهاء الامتحان</button>
+        <ol id="questionsList"></ol>
+
+        <section id="takeExam" style="display:none;">
+          <h4>امتحان الطالب</h4>
+          <form id="examForm"></form>
+          <button onclick="submitExam()">تسليم الامتحان</button>
+          <p id="examResult"></p>
+        </section>
+      </section>
+
+      <section id="ideas">
+        <h3>أفكار تدريس ممتعة 🎉</h3>
+        <button onclick="showIdea()">أعطني فكرة جديدة</button>
+        <p id="ideaBox"></p>
+      </section>
+
+      <section id="vr">
+        <h3>التعلم بتقنية VR</h3>
+        <p>يمكنك التعلم أونلاين وأوفلاين باستخدام VR.</p>
+        <iframe src="https://aframe.io/examples/showcase/helloworld/" width="100%" height="400"></iframe>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
